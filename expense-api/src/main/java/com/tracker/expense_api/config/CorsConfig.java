@@ -17,8 +17,12 @@ public class CorsConfig {
             public void addCorsMappings(CorsRegistry registry) {
                 registry.addMapping("/**") // Applies to ALL endpoints (/api/auth, /api/expenses, etc.)
                         .allowedOrigins("http://localhost:5173",
-                                "https://fin-track-pro-frontend.vercel.app") // Your React Dev Server
-                        .allowedOriginPatterns("https://fin-track-pro-frontend-*.vercel.app")
+                                "https://fin-track-pro-frontend.vercel.app",
+                                "https://expense-ui-flame.vercel.app") // Your React Dev Server
+                        .allowedOriginPatterns(
+                                "https://fin-track-pro-frontend-*.vercel.app",
+                                "https://expense-ui-*.vercel.app"
+                        )
                         .allowedMethods("GET", "POST", "PUT", "DELETE", "OPTIONS")
                         .allowedHeaders("*")
                         .allowCredentials(true);

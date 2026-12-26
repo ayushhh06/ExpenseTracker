@@ -28,8 +28,11 @@ class ExpenseApiApplicationTests {
 
 	@Test
 	void allowsPreflightFromVercelPreviewOrigin() throws Exception {
-		String origin = "https://fin-track-pro-frontend-79z55jlnn-ayush.vercel.app";
+		assertVercelPreflightAllowed("https://expense-ui-flame.vercel.app");
+		assertVercelPreflightAllowed("https://expense-ui-git-main-ayush.vercel.app");
+	}
 
+	private void assertVercelPreflightAllowed(String origin) throws Exception {
 		mockMvc.perform(options("/api/auth/login")
 						.header("Origin", origin)
 						.header("Access-Control-Request-Method", "POST"))
